@@ -1,0 +1,51 @@
+rules:
+  - rule_id: JNI-001-dynamic-native-registration
+    category: JNI
+    description: >
+      Dynamic JNI method registration via RegisterNatives (as opposed to
+      static JNI_On<Class>Method naming convention) — legitimate and
+      common, but also the mechanism used to register native methods
+      whose Java-side signature isn't visible via normal static analysis,
+      so worth cataloguing.
+    positive_patterns:
+      - "RegisterNatives"
+      - "JNI_OnLoad"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.3
+    severity_hint: INFO
+
+  - rule_id: JNI-002-reflection-based-jni-lookup
+    category: JNI
+    description: >
+      JNI APIs used to look up classes/methods/fields by string name at
+      runtime rather than static linkage — a common technique for hiding
+      the actual Java-side target of a native call from static analysis
+      tools (also used legitimately for plugin-style architectures).
+    positive_patterns:
+      - "FindClass"
+      - "GetMethodID"
+      - "GetStaticMethodID"
+      - "CallStaticVoidMethod"
+      - "CallStaticObjectMethod"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.25
+    severity_hint: INFO
+
+  - rule_id: JNI-003-attach-current-thread
+    category: JNI
+    description: >
+      AttachCurrentThread/DetachCurrentThread — indicates native code
+      calls back into the JVM from a thread the JVM didn't create (e.g. a
+      native worker thread), which is a normal pattern but relevant
+      context for understanding cross-language call flow during review.
+    positive_patterns:
+      - "AttachCurrentThread"
+      - "DetachCurrentThread"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.2
+    severity_hint: INFO

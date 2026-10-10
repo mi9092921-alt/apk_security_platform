@@ -1,0 +1,53 @@
+rules:
+  - rule_id: NATLOAD-001-runtime-dlopen
+    category: NATIVE_LOADING
+    description: >
+      dlopen/dlsym used to load and resolve symbols from a native library
+      at runtime rather than via standard dynamic linking (DT_NEEDED).
+      Important for a STATIC analysis tool to flag explicitly: any
+      library loaded this way may not be present in the APK's lib/
+      directory at all (e.g. downloaded, decrypted from an asset, or
+      loaded from writable storage), making it invisible to this
+      pipeline's extraction/ELF-analysis stages — a genuine analysis
+      blind spot, not just a security concern.
+    positive_patterns:
+      - "\\bdlopen\\b"
+      - "\\bdlsym\\b"
+      - "android_dlopen_ext"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.4
+    severity_hint: MEDIUM
+
+  - rule_id: NATLOAD-002-java-side-dynamic-load
+    category: NATIVE_LOADING
+    description: >
+      System.load(<absolute path>) loads a native library from an
+      arbitrary filesystem path rather than System.loadLibrary(<name>)'s
+      standard app-lib-directory lookup — worth reviewing where that path
+      comes from (a hardcoded path is very different from one derived
+      from a downloaded/decrypted file).
+    positive_patterns:
+      - "System\\.load\\("
+    negative_patterns:
+      - "System\\.loadLibrary\\("
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.35
+    severity_hint: MEDIUM
+
+  - rule_id: NATLOAD-003-decrypted-payload-loading-naming
+    category: NATIVE_LOADING
+    description: >
+      Naming conventions associated with decrypting a payload to a
+      writable directory before loading it as native code — a known
+      technique for hiding native code from static APK analysis
+      entirely (the real payload never ships as a normal lib/*.so file).
+    positive_patterns:
+      - "decrypt.*\\.so"
+      - "payload.*\\.so"
+      - "getFilesDir.*loadLibrary"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.3
+    severity_hint: MEDIUM

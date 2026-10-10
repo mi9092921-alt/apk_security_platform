@@ -1,0 +1,49 @@
+rules:
+  - rule_id: CERT-001-keystore-file-reference
+    category: CERTIFICATE
+    description: >
+      References to embedded keystore/certificate file formats — presence
+      alone is normal (apps legitimately ship trust anchors), but worth
+      cataloguing so a reviewer can check what's actually inside them.
+    positive_patterns:
+      - "\\.bks\\b"
+      - "\\.jks\\b"
+      - "\\.p12\\b"
+      - "\\.pfx\\b"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.3
+    severity_hint: INFO
+
+  - rule_id: CERT-002-certificate-factory-api
+    category: CERTIFICATE
+    description: >
+      Java/Android certificate parsing API surface — indicates the app
+      does custom certificate handling/validation somewhere.
+    positive_patterns:
+      - "CertificateFactory"
+      - "X\\.509"
+      - "generateCertificate"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.35
+    severity_hint: INFO
+
+  - rule_id: CERT-003-accept-all-trust-indicator
+    category: CERTIFICATE
+    description: >
+      Class/method naming patterns strongly associated with a
+      certificate-validation bypass helper (as opposed to SSL-002's
+      generic hostname-verifier constants, this targets the common
+      "AcceptAll"/"TrustAll" naming convention developers use for these
+      helpers, which is a strong naming-level signal on its own).
+    positive_patterns:
+      - "AcceptAllTrustManager"
+      - "TrustAllCerts"
+      - "NoopTrustManager"
+      - "DummyTrustManager"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.65
+    severity_hint: HIGH

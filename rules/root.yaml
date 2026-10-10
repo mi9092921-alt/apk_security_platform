@@ -1,0 +1,64 @@
+rules:
+  - rule_id: ROOT-001-su-binary-path
+    category: ROOT
+    description: >
+      Well-known filesystem paths where the `su` binary lives on rooted
+      Android devices — apps that check these paths are testing for root.
+    positive_patterns:
+      - "/system/xbin/su"
+      - "/system/bin/su"
+      - "/sbin/su"
+      - "/system/sd/xbin/su"
+      - "/data/local/xbin/su"
+      - "/data/local/bin/su"
+      - "/data/local/su"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.55
+    severity_hint: LOW
+
+  - rule_id: ROOT-002-root-management-apps
+    category: ROOT
+    description: >
+      Package names of well-known root management / su-granting apps.
+      Presence as a literal string strongly suggests the app performs a
+      package-existence check against them.
+    positive_patterns:
+      - "com\\.noshufou\\.android\\.su"
+      - "com\\.koushikdutta\\.superuser"
+      - "com\\.thirdparty\\.superuser"
+      - "eu\\.chainfire\\.supersu"
+      - "com\\.topjohnwu\\.magisk"
+      - "com\\.kingroot\\.kinguser"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.7
+    severity_hint: LOW
+
+  - rule_id: ROOT-003-build-tags-test-keys
+    category: ROOT
+    description: >
+      "test-keys" in ro.build.tags indicates a custom/non-stock ROM build,
+      a common (weak, single-signal) root/custom-ROM heuristic.
+    positive_patterns:
+      - "test-keys"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.3   # deliberately low — very weak signal on its own
+    severity_hint: INFO
+
+  - rule_id: ROOT-004-root-check-api-symbols
+    category: ROOT
+    description: >
+      Method/class name fragments commonly seen in root-detection library
+      code (e.g. RootBeer-style checks) when not fully stripped/obfuscated.
+    positive_patterns:
+      - "RootBeer"
+      - "isRooted"
+      - "checkRootMethod"
+      - "detectRootManagementApps"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"  # §7: shared engine, not app-specific — exclude by default
+    confidence: 0.5
+    severity_hint: INFO

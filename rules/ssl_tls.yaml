@@ -1,0 +1,72 @@
+rules:
+  - rule_id: SSL-001-custom-trust-manager
+    category: SSL_TLS
+    description: >
+      Custom X509TrustManager implementation. Not inherently insecure —
+      legitimate certificate pinning also implements this interface — but
+      always worth reviewing, since it's also the standard way apps
+      disable certificate validation entirely.
+    positive_patterns:
+      - "X509TrustManager"
+      - "checkServerTrusted"
+      - "checkClientTrusted"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.4
+    severity_hint: LOW
+
+  - rule_id: SSL-002-permissive-hostname-verifier
+    category: SSL_TLS
+    description: >
+      Well-known Java/Android constant and method names associated with
+      disabling hostname verification entirely.
+    positive_patterns:
+      - "ALLOW_ALL_HOSTNAME_VERIFIER"
+      - "SSLSocketFactory\\.ALLOW_ALL_HOSTNAME_VERIFIER"
+      - "setDefaultHostnameVerifier"
+      - "NullHostnameVerifier"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.7
+    severity_hint: HIGH
+
+  - rule_id: SSL-003-weak-protocol-version-strings
+    category: SSL_TLS
+    description: >
+      Literal protocol-version strings for deprecated/weak TLS/SSL
+      versions. Weak alone (the string can appear in a protocol
+      negotiation list without ever being the *only* option offered), so
+      confidence is kept low. Also excluded for well-known TLS libraries
+      whose internal alert/error-constant symbol tables (e.g.
+      "SSLV3_ALERT_BAD_CERTIFICATE") retain legacy protocol-version names
+      for backward-compatible error reporting — that naming is boilerplate
+      from the library itself, not evidence the app negotiates SSLv3.
+    positive_patterns:
+      - "SSLv3"
+      - "SSLv2"
+      - "TLSv1\\.0"
+      - "\\bTLSv1\\b"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libssl\\.so$"
+      - "libcrypto\\.so$"
+      - "libboringssl\\.so$"
+      - "libjingle_peerconnection"
+      - "libsqlcipher"
+      - "libwebcrypto"
+    confidence: 0.3
+    severity_hint: MEDIUM
+
+  - rule_id: SSL-004-trust-all-context-init
+    category: SSL_TLS
+    description: >
+      SSLContext initialization APIs commonly paired with a permissive
+      TrustManager to accept any certificate.
+    positive_patterns:
+      - "SSLContext\\.getInstance"
+      - "TrustManagerFactory"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.3
+    severity_hint: INFO

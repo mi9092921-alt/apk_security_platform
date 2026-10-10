@@ -1,0 +1,46 @@
+rules:
+  - rule_id: DEBUG-001-debugger-detection-api
+    category: DEBUG
+    description: >
+      Android/Java debugger-detection API surface. Presence indicates the
+      app checks for an attached debugger — informational (a defensive
+      technique, not a vulnerability), but relevant context for a security
+      audit.
+    positive_patterns:
+      - "Debug\\.isDebuggerConnected"
+      - "isDebuggerConnected"
+      - "waitForDebugger"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.45
+    severity_hint: INFO
+
+  - rule_id: DEBUG-002-ptrace-anti-debug
+    category: DEBUG
+    description: >
+      Native anti-debugging via ptrace self-attach / TracerPid checks —
+      common in apps hardened against dynamic analysis.
+    positive_patterns:
+      - "\\bptrace\\b"
+      - "TracerPid"
+      - "PTRACE_TRACEME"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.5
+    severity_hint: INFO
+
+  - rule_id: DEBUG-003-debuggable-manifest-flag
+    category: DEBUG
+    description: >
+      The literal android:debuggable manifest attribute string, set to
+      true — if this ships in a production build, ANY app on the device
+      can attach a debugger to it, a real security exposure (not just an
+      anti-analysis technique this time — this is the OPPOSITE: evidence
+      the app is NOT hardened).
+    positive_patterns:
+      - "android:debuggable"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.3
+    severity_hint: MEDIUM

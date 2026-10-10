@@ -1,0 +1,46 @@
+rules:
+  - rule_id: FRIDA-001-server-binary-names
+    category: FRIDA
+    description: >
+      Filenames/process names associated with the Frida instrumentation
+      toolkit's server and gadget components.
+    positive_patterns:
+      - "frida-server"
+      - "frida-agent"
+      - "FridaGadget"
+      - "libfrida-gadget\\.so"
+      - "re\\.frida\\.server"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.75
+    severity_hint: MEDIUM
+
+  - rule_id: FRIDA-002-default-listen-port
+    category: FRIDA
+    description: >
+      Frida's default TCP listen port (27042) as a literal string — weak
+      alone (a port number can appear for unrelated reasons), kept at low
+      confidence and meant to corroborate FRIDA-001, not stand alone.
+    positive_patterns:
+      - "27042"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.2
+    severity_hint: INFO
+
+  - rule_id: FRIDA-003-gum-js-loop-symbol
+    category: FRIDA
+    description: >
+      Internal Frida/GumJS runtime symbol/string fragments that surface in
+      apps embedding anti-Frida detection code (i.e. the app itself is
+      checking for these — the string exists to detect Frida, not because
+      Frida is present).
+    positive_patterns:
+      - "gum-js-loop"
+      - "gmain"
+      - "LIBFRIDA"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.4
+    severity_hint: INFO

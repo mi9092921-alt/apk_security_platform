@@ -1,0 +1,46 @@
+rules:
+  - rule_id: AUTH-001-hardcoded-credential-pattern
+    category: AUTH
+    description: >
+      Common hardcoded-credential placeholder/default values that
+      sometimes ship accidentally in production builds. Deliberately
+      narrow and literal to avoid matching legitimate variable names.
+    positive_patterns:
+      - "admin:admin"
+      - "password123"
+      - "\\bpassword\\s*=\\s*[\"']admin[\"']"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.45
+    severity_hint: MEDIUM
+
+  - rule_id: AUTH-002-basic-auth-header-literal
+    category: AUTH
+    description: >
+      A literal HTTP Basic Authorization header prefix — if paired with a
+      hardcoded credential elsewhere, indicates static basic-auth
+      credentials; alone it's just evidence the app uses Basic auth at
+      all (not inherently insecure).
+    positive_patterns:
+      - "Authorization: Basic "
+      - "Basic realm="
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.3
+    severity_hint: INFO
+
+  - rule_id: AUTH-003-debug-login-bypass-naming
+    category: AUTH
+    description: >
+      Method/flag naming conventions associated with a debug-build login
+      bypass that occasionally survives into release builds.
+    positive_patterns:
+      - "skipLogin"
+      - "bypassAuth"
+      - "debugAutoLogin"
+      - "MOCK_AUTH"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.4
+    severity_hint: MEDIUM

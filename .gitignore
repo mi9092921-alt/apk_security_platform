@@ -1,0 +1,80 @@
+# ============================================================
+# .gitignore — جاهز لـ git init متى ما حان الوقت (بدون أي أوامر الآن)
+# المبدأ: يتتبع الكود والتوثيق والقواعد فقط — ويستثني الثنائيات
+# الكبيرة وبيانات جلسات العمل الحساسة والمخرجات القابلة لإعادة البناء.
+# ============================================================
+
+# --- بيانات جلسات العمل (حساسة: توكنات، لقطات، أشجار مفكوكة، سكربتات جلسات) ---
+work/*
+!work/INDEX.md
+
+# --- الأرشيف المؤقت (داخل work — مغطى بالقاعدة أعلاه، يُذكر للتوضيح) ---
+# work/_archive/
+
+# --- APKs: الأصول المملوكة والنسخ المعدلة (لا تُرفع لأي مستودع أبدًا) ---
+builds/*
+!builds/README.md
+my_app/*
+!my_app/README.md
+*.apk
+*.idsig
+*.apks
+*.apkm
+
+# --- مجلد عمل المنصة المخفي وملفات الالتقاط ---
+.work/
+*.dump
+*.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- ثنائيات قابلة لإعادة التنزيل/التوليد (احتياط لو تحركت من أماكنها) ---
+*.jar
+*.so
+*.zip
+
+# --- أنظمة التشغيل ---
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Auto-generated entries
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Sensitive files (auto-detected)
+builds
+

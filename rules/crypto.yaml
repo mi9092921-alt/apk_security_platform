@@ -1,0 +1,75 @@
+rules:
+  - rule_id: CRYPTO-001-weak-cipher-algorithm-spec
+    category: CRYPTO
+    description: >
+      Cipher.getInstance()-style algorithm/mode strings using deprecated
+      or weak configurations — ECB mode is the classic weak-mode signal
+      (no IV, patterns leak through ciphertext), DES/RC4 are deprecated
+      ciphers. Case-sensitive: a case-insensitive "DES" collides with the
+      French/Spanish word "des" inside translation strings, and every
+      TLS-capable binary statically embeds its full cipher-suite name
+      table (e.g. "DES-CBC3-SHA") regardless of whether that suite is
+      ever negotiated — matching that table is not evidence the app
+      chose a weak cipher, only that it links a general-purpose TLS
+      library. Excluded here for exactly that reason.
+    positive_patterns:
+      - "AES/ECB"
+      - "DES/ECB"
+      - "\\bDES\\b"
+      - "\\bRC4\\b"
+      - "Cipher\\.getInstance\\(\"[A-Za-z0-9/]*ECB"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libssl\\.so$"
+      - "libcrypto\\.so$"
+      - "libboringssl\\.so$"
+      - "libjingle_peerconnection"
+      - "libsqlcipher"
+    confidence: 0.6
+    severity_hint: HIGH
+    case_sensitive: true
+
+  - rule_id: CRYPTO-002-weak-hash-algorithm
+    category: CRYPTO
+    description: >
+      MD5/SHA-1 are cryptographically broken for integrity/collision-
+      resistance purposes (still fine for non-security checksums, which is
+      why this stays at moderate rather than high confidence — context
+      matters and this tool can't tell usage intent from the string alone).
+    positive_patterns:
+      - "MessageDigest\\.getInstance\\(\"MD5\"\\)"
+      - "MessageDigest\\.getInstance\\(\"SHA-?1\"\\)"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.4
+    severity_hint: MEDIUM
+
+  - rule_id: CRYPTO-003-insecure-random
+    category: CRYPTO
+    description: >
+      java.util.Random used where SecureRandom would be expected in a
+      security-sensitive context (token/key/nonce generation) — the
+      string alone can't distinguish security use from a game's dice
+      roll, hence low confidence.
+    positive_patterns:
+      - "java\\.util\\.Random"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.25
+    severity_hint: LOW
+
+  - rule_id: CRYPTO-004-hardcoded-iv-or-key-variable-name
+    category: CRYPTO
+    description: >
+      Class/variable naming that strongly suggests a hardcoded
+      initialization vector or symmetric key, as opposed to one generated
+      at runtime.
+    positive_patterns:
+      - "IvParameterSpec"
+      - "hardcoded[_-]?key"
+      - "static[_-]?key"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.3
+    severity_hint: MEDIUM

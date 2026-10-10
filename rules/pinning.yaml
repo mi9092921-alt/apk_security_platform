@@ -1,0 +1,42 @@
+rules:
+  - rule_id: PIN-001-certificate-pinner-class
+    category: PINNING
+    description: >
+      OkHttp's CertificatePinner class name/builder — the standard Android
+      certificate-pinning mechanism. Presence indicates pinning is
+      implemented (a positive security signal), but is flagged so its
+      configuration can be reviewed (e.g. pins that are stale or trivially
+      bypassable).
+    positive_patterns:
+      - "CertificatePinner"
+      - "certificatePinner"
+      - "\\.pin\\(sha256/"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.6
+    severity_hint: INFO
+
+  - rule_id: PIN-002-sha256-pin-literal
+    category: PINNING
+    description: >
+      Literal "sha256/" prefix used by OkHttp/TrustKit-style pin
+      specifications (e.g. "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=").
+    positive_patterns:
+      - "sha256/[A-Za-z0-9+/]{20,}="
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.65
+    severity_hint: INFO
+
+  - rule_id: PIN-003-trustkit-config
+    category: PINNING
+    description: >
+      TrustKit is a common third-party pinning library for Android.
+    positive_patterns:
+      - "TrustKit"
+      - "network_security_config"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.5
+    severity_hint: INFO

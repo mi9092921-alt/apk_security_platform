@@ -1,0 +1,1124 @@
+{
+  "schema_version": "1.0.0",
+  "run_manifest": {
+    "schema_version": "1.0.0",
+    "run_id": "R-2026-08-12-38d16c",
+    "status": "SUCCESS",
+    "apk_sha256": "4bece4e7f2e6feb3544b56d0beaf54d905e6cdf51cd000daf178f49db8473729",
+    "started_at": "2026-08-12T07:02:33.493727+00:00",
+    "finished_at": null,
+    "pipeline_version": "6.0.0",
+    "ruleset_version": "1.3.0",
+    "analysis_fingerprint": "c3debb0f2c396c2deb6ee59a7191b6d655b93900d1879e8b0addafdbed5640fd",
+    "toolchain": {},
+    "capabilities": [
+      {
+        "name": "python",
+        "available": true,
+        "version": "3.12.3",
+        "path": "/usr/bin/python3",
+        "required": "REQUIRED",
+        "fallback": null,
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "python-lib:pydantic",
+        "available": true,
+        "version": "2.13.4",
+        "path": null,
+        "required": "REQUIRED",
+        "fallback": null,
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "python-lib:pyelftools",
+        "available": true,
+        "version": "0.33",
+        "path": null,
+        "required": "REQUIRED",
+        "fallback": null,
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "python-lib:lief",
+        "available": true,
+        "version": "1.0.0-d05b3499b",
+        "path": null,
+        "required": "REQUIRED",
+        "fallback": null,
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "java",
+        "available": true,
+        "version": "21",
+        "path": "/usr/bin/java",
+        "required": "REQUIRED",
+        "fallback": null,
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "ghidra",
+        "available": true,
+        "version": null,
+        "path": "/home/claude/ghidra_install/ghidra_12.1.2_PUBLIC/support/analyzeHeadless",
+        "required": "REQUIRED",
+        "fallback": null,
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "readelf",
+        "available": true,
+        "version": "GNU readelf (GNU Binutils for Ubuntu) 2.42",
+        "path": "/usr/bin/readelf",
+        "required": "OPTIONAL",
+        "fallback": "pyelftools (Python-native ELF parsing)",
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "nm",
+        "available": true,
+        "version": "GNU nm (GNU Binutils for Ubuntu) 2.42",
+        "path": "/usr/bin/nm",
+        "required": "OPTIONAL",
+        "fallback": "pyelftools symbol table parsing",
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "objdump",
+        "available": true,
+        "version": "GNU objdump (GNU Binutils for Ubuntu) 2.42",
+        "path": "/usr/bin/objdump",
+        "required": "OPTIONAL",
+        "fallback": "lief-based disassembly-adjacent inspection (reduced detail)",
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "strings",
+        "available": true,
+        "version": "GNU strings (GNU Binutils for Ubuntu) 2.42",
+        "path": "/usr/bin/strings",
+        "required": "OPTIONAL",
+        "fallback": "Python-native strings extraction (regex over raw bytes)",
+        "impact_if_unavailable": null
+      },
+      {
+        "name": "apktool",
+        "available": false,
+        "version": null,
+        "path": null,
+        "required": "OPTIONAL",
+        "fallback": "manual APK zip extraction (no smali disassembly)",
+        "impact_if_unavailable": "falling back to: manual APK zip extraction (no smali disassembly)"
+      },
+      {
+        "name": "jadx",
+        "available": false,
+        "version": null,
+        "path": null,
+        "required": "OPTIONAL",
+        "fallback": "no Java-source-level decompilation; DEX analysis skipped",
+        "impact_if_unavailable": "falling back to: no Java-source-level decompilation; DEX analysis skipped"
+      },
+      {
+        "name": "adb",
+        "available": false,
+        "version": null,
+        "path": null,
+        "required": "OPTIONAL",
+        "fallback": "NONE — adb is for dynamic/device workflows, out of scope for static analysis (§1)",
+        "impact_if_unavailable": "falling back to: NONE — adb is for dynamic/device workflows, out of scope for static analysis (§1)"
+      }
+    ],
+    "resource_limits": [
+      {
+        "name": "max_analysis_time",
+        "value": 3600,
+        "kind": "ENFORCED",
+        "unit": "seconds"
+      },
+      {
+        "name": "max_memory",
+        "value": 4096,
+        "kind": "ENFORCED",
+        "unit": "MB"
+      },
+      {
+        "name": "max_workers",
+        "value": 1,
+        "kind": "ENFORCED",
+        "unit": "processes"
+      },
+      {
+        "name": "max_disk_usage",
+        "value": 10240,
+        "kind": "MONITORED",
+        "unit": "MB"
+      },
+      {
+        "name": "max_file_size",
+        "value": 500,
+        "kind": "ENFORCED",
+        "unit": "MB"
+      },
+      {
+        "name": "max_strings",
+        "value": 200000,
+        "kind": "ENFORCED",
+        "unit": "count"
+      },
+      {
+        "name": "max_output_size",
+        "value": 100,
+        "kind": "ADVISORY",
+        "unit": "MB"
+      }
+    ],
+    "stages": [
+      {
+        "stage_id": "S-dependency_validator",
+        "name": "dependency_validator",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-apk_extractor",
+        "name": "apk_extractor",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-native_finder",
+        "name": "native_finder",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-flutter_detector",
+        "name": "flutter_detector",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-binary_classifier",
+        "name": "binary_classifier",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-elf_analyzer+strings_scanner",
+        "name": "elf_analyzer + strings_scanner + category scanners",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-artifact_cache",
+        "name": "artifact_cache",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": "elf_analyzer cache: 24 hits, 0 misses"
+      },
+      {
+        "stage_id": "S-ghidra_headless_runner",
+        "name": "ghidra_headless_runner",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-correlation_engine",
+        "name": "correlation_engine + false_positive_filter",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-report_generator",
+        "name": "report_generator",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      },
+      {
+        "stage_id": "S-report_validation",
+        "name": "report_validation",
+        "status": "SUCCESS",
+        "started_at": null,
+        "finished_at": null,
+        "reason": null
+      }
+    ],
+    "artifacts": [
+      "A-apk-4bece4e7f2e6",
+      "A-libImaging.so-60dbd02aab61",
+      "A-libapp.so-f7d2ce328e7a",
+      "A-libdatastore_shared_counter.so-96c1396995cc",
+      "A-libflutter.so-0d3ca63fa946",
+      "A-libjingle_peerconnection_so.so-6e06ee9c1722",
+      "A-libsqlcipher.so-bc85746647ce",
+      "A-libvodozemac_bindings_dart.so-e3ebb52861c5",
+      "A-libwebcrypto.so-ca81ede839f8",
+      "A-libImaging.so-0a5319ec3b04",
+      "A-libapp.so-6a6223c124a9",
+      "A-libdatastore_shared_counter.so-b3aaaf476444",
+      "A-libflutter.so-43ce1c13e5b5",
+      "A-libjingle_peerconnection_so.so-80e795a32744",
+      "A-libsqlcipher.so-a3d6e16e4477",
+      "A-libvodozemac_bindings_dart.so-57147607216f",
+      "A-libwebcrypto.so-2f285774e4ec",
+      "A-libImaging.so-97bff10be97c",
+      "A-libdatastore_shared_counter.so-40caa366fa5d",
+      "A-libjingle_peerconnection_so.so-03411bc11f3a",
+      "A-libsqlcipher.so-efd77986abfa",
+      "A-libwebcrypto.so-c4eeed2152d2",
+      "A-libImaging.so-0f63f67891c9",
+      "A-libdatastore_shared_counter.so-7840269969e5",
+      "A-libjingle_peerconnection_so.so-9c0bf09b448f",
+      "A-libsqlcipher.so-482f62c4d77e",
+      "A-libwebcrypto.so-7958e0b0f657"
+    ],
+    "findings_count": 38,
+    "expose_sensitive_findings": true,
+    "apk_metadata": {}
+  },
+  "findings": [
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0001",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NETWORK",
+      "severity": "LOW",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-network_scanner-A-libapp.so-6a6223c124a9-0001"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libapp.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched NETWORK indicators via ['strings_scanner:NET-002-literal-http-url']. Sample matched values: ['http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0002",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NETWORK",
+      "severity": "LOW",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-network_scanner-A-libapp.so-f7d2ce328e7a-0001"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libapp.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched NETWORK indicators via ['strings_scanner:NET-002-literal-http-url']. Sample matched values: ['http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0003",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-jni_scanner-A-libdatastore_shared_counter.so-40caa366fa5d-0001"
+      ],
+      "source_files": [
+        "lib/x86/libdatastore_shared_counter.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-002-reflection-based-jni-lookup']. Sample matched values: ['_ZN7_JNIEnv9FindClassEPKc']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.25, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0004",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-jni_scanner-A-libdatastore_shared_counter.so-7840269969e5-0001"
+      ],
+      "source_files": [
+        "lib/x86_64/libdatastore_shared_counter.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-002-reflection-based-jni-lookup']. Sample matched values: ['_ZN7_JNIEnv9FindClassEPKc']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.25, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0005",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-jni_scanner-A-libdatastore_shared_counter.so-96c1396995cc-0001"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libdatastore_shared_counter.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-002-reflection-based-jni-lookup']. Sample matched values: ['_ZN7_JNIEnv9FindClassEPKc']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.25, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0006",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-jni_scanner-A-libdatastore_shared_counter.so-b3aaaf476444-0001"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libdatastore_shared_counter.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-002-reflection-based-jni-lookup']. Sample matched values: ['_ZN7_JNIEnv9FindClassEPKc']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.25, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0007",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "CERTIFICATE",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-certificate_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0001",
+        "EV-S-certificate_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0002"
+      ],
+      "source_files": [
+        "lib/x86/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via ['strings_scanner:CERT-002-certificate-factory-api']. Sample matched values: ['Java_org_webrtc_RtcCertificatePem_nativeGenerateCertificate', 'X.509 certificate routines'].",
+      "recommended_next_step": "Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0008",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0001",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0002",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0003",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0004",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0005",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0006",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0007"
+      ],
+      "source_files": [
+        "lib/x86/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "7 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-001-dynamic-native-registration', 'strings_scanner:JNI-003-attach-current-thread']. Sample matched values: ['!g_jvm->AttachCurrentThread(&env, &args)', '../../../../../../_source/android/webrtc/src/sdk/android/src/jni/jni_onload.cc', 'AttachCurrentThread handed back NULL!', 'AttachCurrentThread() must be called on this thread.', 'Entering JNI_OnLoad in jni_onload.cc']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.26, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0009",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NATIVE_LOADING",
+      "severity": "MEDIUM",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-native_loading_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0001",
+        "EV-S-native_loading_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0002"
+      ],
+      "source_files": [
+        "lib/x86/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via ['strings_scanner:NATLOAD-001-runtime-dlopen']. Sample matched values: ['dlopen', 'dlsym'].",
+      "recommended_next_step": "Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0010",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NETWORK",
+      "severity": "LOW",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0001",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0002",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0003",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0004",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0005",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0006",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0007",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0008",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0009",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0010",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0011",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0012",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0013",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0014",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0015",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-03411bc11f3a-0016"
+      ],
+      "source_files": [
+        "lib/x86/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "16 evidence item(s) across 1 independent source(s) matched NETWORK indicators via ['strings_scanner:NET-002-literal-http-url']. Sample matched values: ['0http://crl.comodo.net/AAACertificateServices.crl0', '2http://crl.comodoca.com/AAACertificateServices.crl06', '8http://crl.comodoca.com/COMODOCertificationAuthority.crl0', 'http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01', 'http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0011",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "CERTIFICATE",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-certificate_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0001",
+        "EV-S-certificate_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0002"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via ['strings_scanner:CERT-002-certificate-factory-api']. Sample matched values: ['Java_org_webrtc_RtcCertificatePem_nativeGenerateCertificate', 'X.509 certificate routines'].",
+      "recommended_next_step": "Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0012",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0001",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0002",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0003",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0004",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0005",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0006",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0007"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "7 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-001-dynamic-native-registration', 'strings_scanner:JNI-003-attach-current-thread']. Sample matched values: ['!g_jvm->AttachCurrentThread(&env, &args)', '../../../../../../_source/android/webrtc/src/sdk/android/src/jni/jni_onload.cc', 'AttachCurrentThread handed back NULL!', 'AttachCurrentThread() must be called on this thread.', 'Entering JNI_OnLoad in jni_onload.cc']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.26, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0013",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NATIVE_LOADING",
+      "severity": "MEDIUM",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-native_loading_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0001",
+        "EV-S-native_loading_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0002"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via ['strings_scanner:NATLOAD-001-runtime-dlopen']. Sample matched values: ['dlopen', 'dlsym'].",
+      "recommended_next_step": "Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0014",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NETWORK",
+      "severity": "LOW",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0001",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0002",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0003",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0004",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0005",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0006",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0007",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0008",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0009",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0010",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0011",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0012",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0013",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0014",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0015",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-6e06ee9c1722-0016"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "16 evidence item(s) across 1 independent source(s) matched NETWORK indicators via ['strings_scanner:NET-002-literal-http-url']. Sample matched values: ['0http://crl.comodo.net/AAACertificateServices.crl0', '2http://crl.comodoca.com/AAACertificateServices.crl06', '8http://crl.comodoca.com/COMODOCertificationAuthority.crl0', 'http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01', 'http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0015",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "CERTIFICATE",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-certificate_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0001",
+        "EV-S-certificate_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0002"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via ['strings_scanner:CERT-002-certificate-factory-api']. Sample matched values: ['Java_org_webrtc_RtcCertificatePem_nativeGenerateCertificate', 'X.509 certificate routines'].",
+      "recommended_next_step": "Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0016",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0001",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0002",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0003",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0004",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0005",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0006",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0007"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "7 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-001-dynamic-native-registration', 'strings_scanner:JNI-003-attach-current-thread']. Sample matched values: ['!g_jvm->AttachCurrentThread(&env, &args)', '../../../../../../_source/android/webrtc/src/sdk/android/src/jni/jni_onload.cc', 'AttachCurrentThread handed back NULL!', 'AttachCurrentThread() must be called on this thread.', 'Entering JNI_OnLoad in jni_onload.cc']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.26, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0017",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NATIVE_LOADING",
+      "severity": "MEDIUM",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-native_loading_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0001",
+        "EV-S-native_loading_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0002"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via ['strings_scanner:NATLOAD-001-runtime-dlopen']. Sample matched values: ['dlopen', 'dlsym'].",
+      "recommended_next_step": "Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0018",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NETWORK",
+      "severity": "LOW",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0001",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0002",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0003",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0004",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0005",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0006",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0007",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0008",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0009",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0010",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0011",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0012",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0013",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0014",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0015",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-80e795a32744-0016"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "16 evidence item(s) across 1 independent source(s) matched NETWORK indicators via ['strings_scanner:NET-002-literal-http-url']. Sample matched values: ['0http://crl.comodo.net/AAACertificateServices.crl0', '2http://crl.comodoca.com/AAACertificateServices.crl06', '8http://crl.comodoca.com/COMODOCertificationAuthority.crl0', 'http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01', 'http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0019",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "CERTIFICATE",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-certificate_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0001",
+        "EV-S-certificate_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0002"
+      ],
+      "source_files": [
+        "lib/x86_64/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via ['strings_scanner:CERT-002-certificate-factory-api']. Sample matched values: ['Java_org_webrtc_RtcCertificatePem_nativeGenerateCertificate', 'X.509 certificate routines'].",
+      "recommended_next_step": "Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0020",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0001",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0002",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0003",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0004",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0005",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0006",
+        "EV-S-jni_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0007"
+      ],
+      "source_files": [
+        "lib/x86_64/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "7 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-001-dynamic-native-registration', 'strings_scanner:JNI-003-attach-current-thread']. Sample matched values: ['!g_jvm->AttachCurrentThread(&env, &args)', '../../../../../../_source/android/webrtc/src/sdk/android/src/jni/jni_onload.cc', 'AttachCurrentThread handed back NULL!', 'AttachCurrentThread() must be called on this thread.', 'Entering JNI_OnLoad in jni_onload.cc']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.26, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0021",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NATIVE_LOADING",
+      "severity": "MEDIUM",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-native_loading_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0001",
+        "EV-S-native_loading_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0002"
+      ],
+      "source_files": [
+        "lib/x86_64/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via ['strings_scanner:NATLOAD-001-runtime-dlopen']. Sample matched values: ['dlopen', 'dlsym'].",
+      "recommended_next_step": "Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0022",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NETWORK",
+      "severity": "LOW",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "DISMISSED",
+      "evidence": [
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0001",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0002",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0003",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0004",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0005",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0006",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0007",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0008",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0009",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0010",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0011",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0012",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0013",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0014",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0015",
+        "EV-S-network_scanner-A-libjingle_peerconnection_so.so-9c0bf09b448f-0016"
+      ],
+      "source_files": [
+        "lib/x86_64/libjingle_peerconnection_so.so"
+      ],
+      "rationale": "16 evidence item(s) across 1 independent source(s) matched NETWORK indicators via ['strings_scanner:NET-002-literal-http-url']. Sample matched values: ['0http://crl.comodo.net/AAACertificateServices.crl0', '2http://crl.comodoca.com/AAACertificateServices.crl06', '8http://crl.comodoca.com/COMODOCertificationAuthority.crl0', 'http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01', 'http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time']. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator",
+      "recommended_next_step": "Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0023",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "AUTH",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-auth_scanner-A-libsqlcipher.so-482f62c4d77e-0001"
+      ],
+      "source_files": [
+        "lib/x86_64/libsqlcipher.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched AUTH indicators via ['strings_scanner:AUTH-002-basic-auth-header-literal']. Sample matched values: ['Proxy-Authorization: Basic %s'].",
+      "recommended_next_step": "Single-source AUTH indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0024",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-jni_scanner-A-libsqlcipher.so-482f62c4d77e-0001",
+        "EV-S-jni_scanner-A-libsqlcipher.so-482f62c4d77e-0002"
+      ],
+      "source_files": [
+        "lib/x86_64/libsqlcipher.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-001-dynamic-native-registration']. Sample matched values: ['JNI_OnLoad', \"RegisterNatives failed for '%s'; aborting...\"].",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0025",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NATIVE_LOADING",
+      "severity": "MEDIUM",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-native_loading_scanner-A-libsqlcipher.so-482f62c4d77e-0001",
+        "EV-S-native_loading_scanner-A-libsqlcipher.so-482f62c4d77e-0002"
+      ],
+      "source_files": [
+        "lib/x86_64/libsqlcipher.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via ['strings_scanner:NATLOAD-001-runtime-dlopen']. Sample matched values: ['dlopen', 'dlsym'].",
+      "recommended_next_step": "Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0026",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "AUTH",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-auth_scanner-A-libsqlcipher.so-a3d6e16e4477-0001"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libsqlcipher.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched AUTH indicators via ['strings_scanner:AUTH-002-basic-auth-header-literal']. Sample matched values: ['Proxy-Authorization: Basic %s'].",
+      "recommended_next_step": "Single-source AUTH indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0027",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-jni_scanner-A-libsqlcipher.so-a3d6e16e4477-0001",
+        "EV-S-jni_scanner-A-libsqlcipher.so-a3d6e16e4477-0002"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libsqlcipher.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-001-dynamic-native-registration']. Sample matched values: ['JNI_OnLoad', \"RegisterNatives failed for '%s'; aborting...\"].",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0028",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NATIVE_LOADING",
+      "severity": "MEDIUM",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-native_loading_scanner-A-libsqlcipher.so-a3d6e16e4477-0001",
+        "EV-S-native_loading_scanner-A-libsqlcipher.so-a3d6e16e4477-0002"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libsqlcipher.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via ['strings_scanner:NATLOAD-001-runtime-dlopen']. Sample matched values: ['dlopen', 'dlsym'].",
+      "recommended_next_step": "Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0029",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "AUTH",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-auth_scanner-A-libsqlcipher.so-bc85746647ce-0001"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libsqlcipher.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched AUTH indicators via ['strings_scanner:AUTH-002-basic-auth-header-literal']. Sample matched values: ['Proxy-Authorization: Basic %s'].",
+      "recommended_next_step": "Single-source AUTH indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0030",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-jni_scanner-A-libsqlcipher.so-bc85746647ce-0001",
+        "EV-S-jni_scanner-A-libsqlcipher.so-bc85746647ce-0002"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libsqlcipher.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-001-dynamic-native-registration']. Sample matched values: ['JNI_OnLoad', \"RegisterNatives failed for '%s'; aborting...\"].",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0031",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NATIVE_LOADING",
+      "severity": "MEDIUM",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-native_loading_scanner-A-libsqlcipher.so-bc85746647ce-0001",
+        "EV-S-native_loading_scanner-A-libsqlcipher.so-bc85746647ce-0002"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libsqlcipher.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via ['strings_scanner:NATLOAD-001-runtime-dlopen']. Sample matched values: ['dlopen', 'dlsym'].",
+      "recommended_next_step": "Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0032",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "AUTH",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-auth_scanner-A-libsqlcipher.so-efd77986abfa-0001"
+      ],
+      "source_files": [
+        "lib/x86/libsqlcipher.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched AUTH indicators via ['strings_scanner:AUTH-002-basic-auth-header-literal']. Sample matched values: ['Proxy-Authorization: Basic %s'].",
+      "recommended_next_step": "Single-source AUTH indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0033",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "JNI",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-jni_scanner-A-libsqlcipher.so-efd77986abfa-0001",
+        "EV-S-jni_scanner-A-libsqlcipher.so-efd77986abfa-0002"
+      ],
+      "source_files": [
+        "lib/x86/libsqlcipher.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched JNI indicators via ['strings_scanner:JNI-001-dynamic-native-registration']. Sample matched values: ['JNI_OnLoad', \"RegisterNatives failed for '%s'; aborting...\"].",
+      "recommended_next_step": "Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0034",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "NATIVE_LOADING",
+      "severity": "MEDIUM",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-native_loading_scanner-A-libsqlcipher.so-efd77986abfa-0001",
+        "EV-S-native_loading_scanner-A-libsqlcipher.so-efd77986abfa-0002"
+      ],
+      "source_files": [
+        "lib/x86/libsqlcipher.so"
+      ],
+      "rationale": "2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via ['strings_scanner:NATLOAD-001-runtime-dlopen']. Sample matched values: ['dlopen', 'dlsym'].",
+      "recommended_next_step": "Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0035",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "CERTIFICATE",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-certificate_scanner-A-libwebcrypto.so-2f285774e4ec-0001"
+      ],
+      "source_files": [
+        "lib/armeabi-v7a/libwebcrypto.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via ['strings_scanner:CERT-002-certificate-factory-api']. Sample matched values: ['X.509 certificate routines'].",
+      "recommended_next_step": "Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0036",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "CERTIFICATE",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-certificate_scanner-A-libwebcrypto.so-7958e0b0f657-0001"
+      ],
+      "source_files": [
+        "lib/x86_64/libwebcrypto.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via ['strings_scanner:CERT-002-certificate-factory-api']. Sample matched values: ['X.509 certificate routines'].",
+      "recommended_next_step": "Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0037",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "CERTIFICATE",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-certificate_scanner-A-libwebcrypto.so-c4eeed2152d2-0001"
+      ],
+      "source_files": [
+        "lib/x86/libwebcrypto.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via ['strings_scanner:CERT-002-certificate-factory-api']. Sample matched values: ['X.509 certificate routines'].",
+      "recommended_next_step": "Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    },
+    {
+      "schema_version": "1.0.0",
+      "finding_id": "F-0038",
+      "run_id": "R-2026-08-12-38d16c",
+      "category": "CERTIFICATE",
+      "severity": "INFO",
+      "confidence": 0.55,
+      "analysis_scope": "STATIC",
+      "lifecycle_status": "INDICATOR",
+      "evidence": [
+        "EV-S-certificate_scanner-A-libwebcrypto.so-ca81ede839f8-0001"
+      ],
+      "source_files": [
+        "lib/arm64-v8a/libwebcrypto.so"
+      ],
+      "rationale": "1 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via ['strings_scanner:CERT-002-certificate-factory-api']. Sample matched values: ['X.509 certificate routines'].",
+      "recommended_next_step": "Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.",
+      "verification_status": "NOT_REQUIRED"
+    }
+  ]
+}

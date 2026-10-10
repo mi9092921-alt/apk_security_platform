@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>APK Security Report — R-2026-08-12-38d16c</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; color: #111827; background: #f9fafb; }
+  h1 { font-size: 1.4rem; }
+  .meta { color: #4b5563; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .meta code { background: #e5e7eb; padding: 0.1rem 0.35rem; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; background: white; }
+  th, td { border: 1px solid #e5e7eb; padding: 0.5rem 0.7rem; text-align: left; font-size: 0.85rem; vertical-align: top; }
+  th { background: #f3f4f6; }
+  .badge { color: white; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+  .status-SUCCESS { color: #15803d; font-weight: 600; }
+  .status-PARTIAL { color: #b45309; font-weight: 600; }
+  .status-FAILED { color: #b91c1c; font-weight: 600; }
+  .summary { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .summary div { background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.8rem 1.2rem; }
+  .summary .n { font-size: 1.4rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>APK Security &amp; Native Analysis Report</h1>
+<div class="meta">
+  run_id: <code>R-2026-08-12-38d16c</code> &nbsp;|&nbsp;
+  apk_sha256: <code>4bece4e7f2e6feb3544b56d0beaf54d905e6cdf51cd000daf178f49db8473729</code> &nbsp;|&nbsp;
+  pipeline: <code>6.0.0</code> &nbsp;|&nbsp;
+  ruleset: <code>1.3.0</code>
+</div>
+<div class="summary">
+  <div>Status<br><span class="n status-SUCCESS">SUCCESS</span></div>
+  <div>Findings<br><span class="n">38</span></div>
+  <div>Dismissed (false-positive filtered)<br><span class="n">14</span></div>
+</div>
+
+<h2>Findings</h2>
+<table>
+<tr><th>ID</th><th>Severity</th><th>Category</th><th>Lifecycle</th><th>Confidence</th><th>Source(s)</th><th>Rationale</th><th>Recommended next step</th></tr>
+
+        <tr>
+          <td><code>F-0009</code></td>
+          <td><span class="badge" style="background:#b45309">MEDIUM</span></td>
+          <td>NATIVE_LOADING</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86/libjingle_peerconnection_so.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via [&#x27;strings_scanner:NATLOAD-001-runtime-dlopen&#x27;]. Sample matched values: [&#x27;dlopen&#x27;, &#x27;dlsym&#x27;].</td>
+          <td>Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0013</code></td>
+          <td><span class="badge" style="background:#b45309">MEDIUM</span></td>
+          <td>NATIVE_LOADING</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libjingle_peerconnection_so.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via [&#x27;strings_scanner:NATLOAD-001-runtime-dlopen&#x27;]. Sample matched values: [&#x27;dlopen&#x27;, &#x27;dlsym&#x27;].</td>
+          <td>Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0017</code></td>
+          <td><span class="badge" style="background:#b45309">MEDIUM</span></td>
+          <td>NATIVE_LOADING</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libjingle_peerconnection_so.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via [&#x27;strings_scanner:NATLOAD-001-runtime-dlopen&#x27;]. Sample matched values: [&#x27;dlopen&#x27;, &#x27;dlsym&#x27;].</td>
+          <td>Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0021</code></td>
+          <td><span class="badge" style="background:#b45309">MEDIUM</span></td>
+          <td>NATIVE_LOADING</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libjingle_peerconnection_so.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via [&#x27;strings_scanner:NATLOAD-001-runtime-dlopen&#x27;]. Sample matched values: [&#x27;dlopen&#x27;, &#x27;dlsym&#x27;].</td>
+          <td>Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0025</code></td>
+          <td><span class="badge" style="background:#b45309">MEDIUM</span></td>
+          <td>NATIVE_LOADING</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libsqlcipher.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via [&#x27;strings_scanner:NATLOAD-001-runtime-dlopen&#x27;]. Sample matched values: [&#x27;dlopen&#x27;, &#x27;dlsym&#x27;].</td>
+          <td>Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0028</code></td>
+          <td><span class="badge" style="background:#b45309">MEDIUM</span></td>
+          <td>NATIVE_LOADING</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libsqlcipher.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via [&#x27;strings_scanner:NATLOAD-001-runtime-dlopen&#x27;]. Sample matched values: [&#x27;dlopen&#x27;, &#x27;dlsym&#x27;].</td>
+          <td>Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0031</code></td>
+          <td><span class="badge" style="background:#b45309">MEDIUM</span></td>
+          <td>NATIVE_LOADING</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libsqlcipher.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via [&#x27;strings_scanner:NATLOAD-001-runtime-dlopen&#x27;]. Sample matched values: [&#x27;dlopen&#x27;, &#x27;dlsym&#x27;].</td>
+          <td>Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0034</code></td>
+          <td><span class="badge" style="background:#b45309">MEDIUM</span></td>
+          <td>NATIVE_LOADING</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86/libsqlcipher.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched NATIVE_LOADING indicators via [&#x27;strings_scanner:NATLOAD-001-runtime-dlopen&#x27;]. Sample matched values: [&#x27;dlopen&#x27;, &#x27;dlsym&#x27;].</td>
+          <td>Single-source NATIVE_LOADING indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0001</code></td>
+          <td><span class="badge" style="background:#0369a1">LOW</span></td>
+          <td>NETWORK</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libapp.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched NETWORK indicators via [&#x27;strings_scanner:NET-002-literal-http-url&#x27;]. Sample matched values: [&#x27;http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0002</code></td>
+          <td><span class="badge" style="background:#0369a1">LOW</span></td>
+          <td>NETWORK</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libapp.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched NETWORK indicators via [&#x27;strings_scanner:NET-002-literal-http-url&#x27;]. Sample matched values: [&#x27;http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0010</code></td>
+          <td><span class="badge" style="background:#0369a1">LOW</span></td>
+          <td>NETWORK</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/x86/libjingle_peerconnection_so.so</td>
+          <td>16 evidence item(s) across 1 independent source(s) matched NETWORK indicators via [&#x27;strings_scanner:NET-002-literal-http-url&#x27;]. Sample matched values: [&#x27;0http://crl.comodo.net/AAACertificateServices.crl0&#x27;, &#x27;2http://crl.comodoca.com/AAACertificateServices.crl06&#x27;, &#x27;8http://crl.comodoca.com/COMODOCertificationAuthority.crl0&#x27;, &#x27;http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01&#x27;, &#x27;http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0014</code></td>
+          <td><span class="badge" style="background:#0369a1">LOW</span></td>
+          <td>NETWORK</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libjingle_peerconnection_so.so</td>
+          <td>16 evidence item(s) across 1 independent source(s) matched NETWORK indicators via [&#x27;strings_scanner:NET-002-literal-http-url&#x27;]. Sample matched values: [&#x27;0http://crl.comodo.net/AAACertificateServices.crl0&#x27;, &#x27;2http://crl.comodoca.com/AAACertificateServices.crl06&#x27;, &#x27;8http://crl.comodoca.com/COMODOCertificationAuthority.crl0&#x27;, &#x27;http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01&#x27;, &#x27;http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0018</code></td>
+          <td><span class="badge" style="background:#0369a1">LOW</span></td>
+          <td>NETWORK</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libjingle_peerconnection_so.so</td>
+          <td>16 evidence item(s) across 1 independent source(s) matched NETWORK indicators via [&#x27;strings_scanner:NET-002-literal-http-url&#x27;]. Sample matched values: [&#x27;0http://crl.comodo.net/AAACertificateServices.crl0&#x27;, &#x27;2http://crl.comodoca.com/AAACertificateServices.crl06&#x27;, &#x27;8http://crl.comodoca.com/COMODOCertificationAuthority.crl0&#x27;, &#x27;http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01&#x27;, &#x27;http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0022</code></td>
+          <td><span class="badge" style="background:#0369a1">LOW</span></td>
+          <td>NETWORK</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libjingle_peerconnection_so.so</td>
+          <td>16 evidence item(s) across 1 independent source(s) matched NETWORK indicators via [&#x27;strings_scanner:NET-002-literal-http-url&#x27;]. Sample matched values: [&#x27;0http://crl.comodo.net/AAACertificateServices.crl0&#x27;, &#x27;2http://crl.comodoca.com/AAACertificateServices.crl06&#x27;, &#x27;8http://crl.comodoca.com/COMODOCertificationAuthority.crl0&#x27;, &#x27;http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01&#x27;, &#x27;http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.15, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source NETWORK indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0003</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/x86/libdatastore_shared_counter.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-002-reflection-based-jni-lookup&#x27;]. Sample matched values: [&#x27;_ZN7_JNIEnv9FindClassEPKc&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.25, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0004</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libdatastore_shared_counter.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-002-reflection-based-jni-lookup&#x27;]. Sample matched values: [&#x27;_ZN7_JNIEnv9FindClassEPKc&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.25, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0005</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libdatastore_shared_counter.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-002-reflection-based-jni-lookup&#x27;]. Sample matched values: [&#x27;_ZN7_JNIEnv9FindClassEPKc&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.25, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0006</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libdatastore_shared_counter.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-002-reflection-based-jni-lookup&#x27;]. Sample matched values: [&#x27;_ZN7_JNIEnv9FindClassEPKc&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.25, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0007</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>CERTIFICATE</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86/libjingle_peerconnection_so.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via [&#x27;strings_scanner:CERT-002-certificate-factory-api&#x27;]. Sample matched values: [&#x27;Java_org_webrtc_RtcCertificatePem_nativeGenerateCertificate&#x27;, &#x27;X.509 certificate routines&#x27;].</td>
+          <td>Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0008</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/x86/libjingle_peerconnection_so.so</td>
+          <td>7 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-001-dynamic-native-registration&#x27;, &#x27;strings_scanner:JNI-003-attach-current-thread&#x27;]. Sample matched values: [&#x27;!g_jvm-&gt;AttachCurrentThread(&amp;env, &amp;args)&#x27;, &#x27;../../../../../../_source/android/webrtc/src/sdk/android/src/jni/jni_onload.cc&#x27;, &#x27;AttachCurrentThread handed back NULL!&#x27;, &#x27;AttachCurrentThread() must be called on this thread.&#x27;, &#x27;Entering JNI_OnLoad in jni_onload.cc&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.26, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0011</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>CERTIFICATE</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libjingle_peerconnection_so.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via [&#x27;strings_scanner:CERT-002-certificate-factory-api&#x27;]. Sample matched values: [&#x27;Java_org_webrtc_RtcCertificatePem_nativeGenerateCertificate&#x27;, &#x27;X.509 certificate routines&#x27;].</td>
+          <td>Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0012</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libjingle_peerconnection_so.so</td>
+          <td>7 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-001-dynamic-native-registration&#x27;, &#x27;strings_scanner:JNI-003-attach-current-thread&#x27;]. Sample matched values: [&#x27;!g_jvm-&gt;AttachCurrentThread(&amp;env, &amp;args)&#x27;, &#x27;../../../../../../_source/android/webrtc/src/sdk/android/src/jni/jni_onload.cc&#x27;, &#x27;AttachCurrentThread handed back NULL!&#x27;, &#x27;AttachCurrentThread() must be called on this thread.&#x27;, &#x27;Entering JNI_OnLoad in jni_onload.cc&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.26, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0015</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>CERTIFICATE</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libjingle_peerconnection_so.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via [&#x27;strings_scanner:CERT-002-certificate-factory-api&#x27;]. Sample matched values: [&#x27;Java_org_webrtc_RtcCertificatePem_nativeGenerateCertificate&#x27;, &#x27;X.509 certificate routines&#x27;].</td>
+          <td>Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0016</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libjingle_peerconnection_so.so</td>
+          <td>7 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-001-dynamic-native-registration&#x27;, &#x27;strings_scanner:JNI-003-attach-current-thread&#x27;]. Sample matched values: [&#x27;!g_jvm-&gt;AttachCurrentThread(&amp;env, &amp;args)&#x27;, &#x27;../../../../../../_source/android/webrtc/src/sdk/android/src/jni/jni_onload.cc&#x27;, &#x27;AttachCurrentThread handed back NULL!&#x27;, &#x27;AttachCurrentThread() must be called on this thread.&#x27;, &#x27;Entering JNI_OnLoad in jni_onload.cc&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.26, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0019</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>CERTIFICATE</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libjingle_peerconnection_so.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via [&#x27;strings_scanner:CERT-002-certificate-factory-api&#x27;]. Sample matched values: [&#x27;Java_org_webrtc_RtcCertificatePem_nativeGenerateCertificate&#x27;, &#x27;X.509 certificate routines&#x27;].</td>
+          <td>Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0020</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>DISMISSED</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libjingle_peerconnection_so.so</td>
+          <td>7 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-001-dynamic-native-registration&#x27;, &#x27;strings_scanner:JNI-003-attach-current-thread&#x27;]. Sample matched values: [&#x27;!g_jvm-&gt;AttachCurrentThread(&amp;env, &amp;args)&#x27;, &#x27;../../../../../../_source/android/webrtc/src/sdk/android/src/jni/jni_onload.cc&#x27;, &#x27;AttachCurrentThread handed back NULL!&#x27;, &#x27;AttachCurrentThread() must be called on this thread.&#x27;, &#x27;Entering JNI_OnLoad in jni_onload.cc&#x27;]. | DISMISSED: sole uncorroborated evidence has average per-rule confidence 0.26, below noise floor 0.3 — §7: not escalated from a single weak indicator</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0023</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>AUTH</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libsqlcipher.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched AUTH indicators via [&#x27;strings_scanner:AUTH-002-basic-auth-header-literal&#x27;]. Sample matched values: [&#x27;Proxy-Authorization: Basic %s&#x27;].</td>
+          <td>Single-source AUTH indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0024</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libsqlcipher.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-001-dynamic-native-registration&#x27;]. Sample matched values: [&#x27;JNI_OnLoad&#x27;, &quot;RegisterNatives failed for &#x27;%s&#x27;; aborting...&quot;].</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0026</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>AUTH</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libsqlcipher.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched AUTH indicators via [&#x27;strings_scanner:AUTH-002-basic-auth-header-literal&#x27;]. Sample matched values: [&#x27;Proxy-Authorization: Basic %s&#x27;].</td>
+          <td>Single-source AUTH indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0027</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libsqlcipher.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-001-dynamic-native-registration&#x27;]. Sample matched values: [&#x27;JNI_OnLoad&#x27;, &quot;RegisterNatives failed for &#x27;%s&#x27;; aborting...&quot;].</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0029</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>AUTH</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libsqlcipher.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched AUTH indicators via [&#x27;strings_scanner:AUTH-002-basic-auth-header-literal&#x27;]. Sample matched values: [&#x27;Proxy-Authorization: Basic %s&#x27;].</td>
+          <td>Single-source AUTH indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0030</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libsqlcipher.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-001-dynamic-native-registration&#x27;]. Sample matched values: [&#x27;JNI_OnLoad&#x27;, &quot;RegisterNatives failed for &#x27;%s&#x27;; aborting...&quot;].</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0032</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>AUTH</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86/libsqlcipher.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched AUTH indicators via [&#x27;strings_scanner:AUTH-002-basic-auth-header-literal&#x27;]. Sample matched values: [&#x27;Proxy-Authorization: Basic %s&#x27;].</td>
+          <td>Single-source AUTH indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0033</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>JNI</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86/libsqlcipher.so</td>
+          <td>2 evidence item(s) across 1 independent source(s) matched JNI indicators via [&#x27;strings_scanner:JNI-001-dynamic-native-registration&#x27;]. Sample matched values: [&#x27;JNI_OnLoad&#x27;, &quot;RegisterNatives failed for &#x27;%s&#x27;; aborting...&quot;].</td>
+          <td>Single-source JNI indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0035</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>CERTIFICATE</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/armeabi-v7a/libwebcrypto.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via [&#x27;strings_scanner:CERT-002-certificate-factory-api&#x27;]. Sample matched values: [&#x27;X.509 certificate routines&#x27;].</td>
+          <td>Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0036</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>CERTIFICATE</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86_64/libwebcrypto.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via [&#x27;strings_scanner:CERT-002-certificate-factory-api&#x27;]. Sample matched values: [&#x27;X.509 certificate routines&#x27;].</td>
+          <td>Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0037</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>CERTIFICATE</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/x86/libwebcrypto.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via [&#x27;strings_scanner:CERT-002-certificate-factory-api&#x27;]. Sample matched values: [&#x27;X.509 certificate routines&#x27;].</td>
+          <td>Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+        <tr>
+          <td><code>F-0038</code></td>
+          <td><span class="badge" style="background:#4b5563">INFO</span></td>
+          <td>CERTIFICATE</td>
+          <td>INDICATOR</td>
+          <td>0.55</td>
+          <td>lib/arm64-v8a/libwebcrypto.so</td>
+          <td>1 evidence item(s) across 1 independent source(s) matched CERTIFICATE indicators via [&#x27;strings_scanner:CERT-002-certificate-factory-api&#x27;]. Sample matched values: [&#x27;X.509 certificate routines&#x27;].</td>
+          <td>Single-source CERTIFICATE indicator — corroborate with an independent evidence source (e.g. Ghidra decompilation, a different detector) before treating as actionable.</td>
+        </tr>
+</table>
+
+<h2>Pipeline Stages</h2>
+<table>
+<tr><th>Stage</th><th>Status</th><th>Reason</th></tr>
+
+        <tr>
+          <td>dependency_validator</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>apk_extractor</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>native_finder</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>flutter_detector</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>binary_classifier</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>elf_analyzer + strings_scanner + category scanners</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>artifact_cache</td>
+          <td>SUCCESS</td>
+          <td>elf_analyzer cache: 24 hits, 0 misses</td>
+        </tr>
+        <tr>
+          <td>ghidra_headless_runner</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>correlation_engine + false_positive_filter</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>report_generator</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>report_validation</td>
+          <td>SUCCESS</td>
+          <td></td>
+        </tr>
+</table>
+
+</body>
+</html>

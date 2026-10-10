@@ -1,0 +1,74 @@
+rules:
+  - rule_id: NET-001-cleartext-traffic-flag
+    category: NETWORK
+    description: >
+      The manifest attribute that explicitly enables plaintext HTTP
+      traffic on modern Android (usesCleartextTraffic="true") — a direct,
+      unambiguous signal when present in a shipped build.
+    positive_patterns:
+      - "usesCleartextTraffic"
+    negative_patterns: []
+    exclude_if_source_matches: []
+    confidence: 0.55
+    severity_hint: MEDIUM
+
+  - rule_id: NET-002-literal-http-url
+    category: NETWORK
+    description: >
+      Literal http:// (not https://) URL strings. Extremely common as a
+      false-positive source (XML namespaces, schema.org URLs, W3C DTDs,
+      comments) — kept at low confidence and meant as a corroborating
+      signal, not standalone evidence of insecure networking.
+    positive_patterns:
+      - "http://[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}"
+    negative_patterns:
+      - "http://schemas\\.android\\.com"
+      - "http://www\\.w3\\.org"
+      - "http://xml\\.apache\\.org"
+      - "http://www\\.example\\.(com|org)"
+      - "http://localhost"
+      - "http://127\\.0\\.0\\.1"
+    exclude_if_source_matches: []
+    confidence: 0.15
+    severity_hint: LOW
+
+  - rule_id: NET-003-debug-proxy-tooling
+    category: NETWORK
+    description: >
+      Strings associated with interception-proxy tooling commonly used
+      for traffic analysis — presence in a shipped app is unusual and
+      worth investigating (could be leftover debug code, not necessarily
+      malicious).
+    positive_patterns:
+      - "Charles Proxy"
+      - "mitmproxy"
+      - "ProxySelector"
+    negative_patterns: []
+    exclude_if_source_matches:
+      - "libflutter\\.so$"
+    confidence: 0.3
+    severity_hint: INFO
+
+  - rule_id: NET-004-websocket-endpoint
+    category: NETWORK
+    description: >
+      WebSocket endpoint literals (ws:// / wss://) — a persistent server
+      connection channel worth inventorying (chat/realtime backends).
+    positive_patterns:
+      - "\\bwss?://[A-Za-z0-9.\\-]+(:\\d+)?(/[A-Za-z0-9._\\-/]*)?"
+    negative_patterns:
+      - "(?i)localhost|127\\.0\\.0\\.1|example\\.(com|org)"
+    exclude_if_source_matches: []
+    confidence: 0.35
+    severity_hint: LOW
+
+  # NET-005 (public IPv4 literal) and NET-006 (hosted-backend hint) were
+  # added and then REMOVED during the secret-hunt phase after a real
+  # run against a production APK: NET-005 produced ~80 false findings per
+  # app from dotted version-constant strings in dex metadata ("2.16.1.1",
+  # "0.4.13.0"...) — the same lesson as the FluffyChat DES/SSLV3 fixes —
+  # and NET-006 matched Google/Firestore SDK boilerplate sentences. Both
+  # inventories now live in secret_hunt.endpoints where contextual
+  # filtering (clean dotted boundaries, all-single-digit exclusion,
+  # host classification) is possible, instead of per-string rules.
+
