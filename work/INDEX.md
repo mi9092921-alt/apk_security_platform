@@ -18,6 +18,16 @@
 | `_archive/2026-10-campaign/` | الأرشيف المؤقت — انظر README داخله |
 | `<APK-stem>/secret_hunt/` | **تقارير المرحلة الجديدة** (أداة 08): `secret_hunt_report.json` (**قيم مفاتيح كاملة — حساس جدًا، لا يُرفع أبدًا**) + `secret_hunt_summary.md` (قيم مخفية). مجلدات: `Mento_v23/`، `TebVerse_v33/`، `MIDEO_v18/`، `Sabora_TV_v63/` |
 
+## `work/courseifya_v1.0.4/` + `work/courseifya/` — courseifya v1.0.4 (Flutter)
+
+| المجموعة | الملفات |
+|---|---|
+| فحص | `static_recon/` (تسلسل الإقلاع + جرد الحمايات — في `work/courseifya/`) · `secret_hunt/` + `quick_scan/` (تقرير المنصة PARTIAL/4 نتائج) + `full_scan/` (Ghidra عالق عند IMPORT — بلا قيمة Dart-AOT) |
+| ترقيع | `courseifya_v1.0.4_decoded/` (الشجرة النظيفة المرقعة: PAIRIP+NSC+Flutter) + سجلات `patch05_*`/`build_*`/`decode2_*` |
+| إعادة صيد | `work/courseifya_new/courseifya_v1.0.4/secret_hunt/` (تأكيد اليوم) |
+
+(النسخة الفعالة في `builds/courseifya/` — التقرير [07](../docs/reports/07_courseifya_test_report.md).)
+
 ## `work/mento/` — Mento v2.3.0 (React Native)
 
 | المجموعة | الملفات |

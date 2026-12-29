@@ -43,6 +43,7 @@ dumps الاعتراض، النسخ الوسيطة — ≈2GB، **لا شيء ح
 | 2 | TebVerse v1.0.33 | `com.teb.learners` | Flutter | [03](reports/03_tebverse_test_report.md) | `builds/tebverse/TebVerse_test_v4_signed.apk` | مكتمل — اعتراض Dart ناجح على هاتف بلا root + هجوم خارجي على الباكد |
 | 3 | MIDEO v1.0.18 | `com.medkingApp.mideo` | Flutter | [04](reports/04_mideo_test_report.md) | `builds/mideo/MIDEO_test_signed.apk` | مكتمل — جلسة حية ناجحة (`video/info` مفكوك) + اكتشاف Firestore |
 | 4 | Sabora TV v63 | `com.plebits.saboratv` | Flutter | [05](reports/05_sabora_tv_test_report.md) | `builds/sabora_tv/Sabora_TV_test_signed.apk` | الترقيع مكتمل (38 ترقيعًا) — جلسة الاعتراض هي الخطوة الجاية |
+| 5 | courseifya v1.0.4 | `com.gemy.elaraby.courseifya.app` | Flutter | [07](reports/07_courseifya_test_report.md) | `builds/courseifya/courseifya_test_signed.apk` | النسخة جاهزة (PAIRIP+NSC+ترقيع محرك) — التثبيت والاعتراض معلقان على adb |
 | — | **المرحلة الجديدة (2026-10-02): صيد المفاتيح ونقاط الاتصال** | الأربعة | الجميع | [06](reports/06_secret_hunt_campaign.md) | `work/<app>/secret_hunt/` | مكتمل — فحص كل أعضاء الـ APK بـ 32 قاعدة أسرار + جرد نقاط اتصال؛ مفتاح Google API في 3 تطبيقات + `.env` كامل في MIDEO |
 
 ---
